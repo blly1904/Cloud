@@ -1,0 +1,53 @@
+# Demo nginx route template for Cloud
+# Usage:
+# 1. Copy to server nginx conf.d as a new file, e.g. cloud-demo.conf
+# 2. Adjust upstream host if nginx is not on the same machine
+# 3. Reload nginx after validation
+
+server {
+    listen 80;
+    server_name _;
+
+    location /demo/api/ {
+        proxy_pass http://127.0.0.1:8001/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_redirect off;
+        proxy_buffering off;
+    }
+
+    location /demo/dashboard/ {
+        proxy_pass http://127.0.0.1:8001/dashboard/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /demo/system/ {
+        proxy_pass http://127.0.0.1:8001/system/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /demo/static/ {
+        alias /app/static/;
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+    }
+
+    location /demo/ {
+        alias /app/build/frontend-demo/;
+        index index.html;
+        try_files $uri $uri/ /demo/index.html;
+    }
+}

@@ -1,0 +1,40 @@
+[project]
+name = "cloud"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "celery>=5.6,<6.0",
+    "cryptography>=42.0",
+    "Django>=4.2,<5.0",
+    "django-apscheduler>=0.6.2,<1.0",
+    "django-cors-headers>=4.3,<5.0",
+    "django-environ>=0.14,<1.0",
+    "django-filter>=25.1",
+    "django-redis>=5.4,<6.0",
+    "djangorestframework>=3.14,<4.0",
+    "drf-spectacular>=0.29.0",
+    "gunicorn>=21.0,<22.0",
+    "mysqlclient>=2.2,<3.0",
+    "numpy>=1.26,<2.3",
+    "openpyxl>=3.1,<4.0",
+    "pandas>=2.2,<2.3",
+    "pydantic>=2.12.5",
+    "pillow>=10.0,<10.5",
+    "pypdf>=6.0",
+    "pytest",
+    "python-dateutil>=2.8,<3.0",
+    "redis>=5.0,<6.0",
+    "reportlab>=5.0",
+    "requests>=2.34.2",
+    "whitenoise>=6.12.0",
+]
+
+# 设置默认索引
+[tool.uv]
+index-url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+extra-index-url = [
+    "https://mirrors.aliyun.com/pypi/simple/",
+    "https://pypi.mirrors.ustc.edu.cn/simple/"
+]

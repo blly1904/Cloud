@@ -1,0 +1,41 @@
+:root {
+  /* TDesign Starter 主题色 - 沉稳蓝灰系 */
+  --primary-color: #2563EB;
+  --primary-light: #3B82F6;
+  --primary-dark: #1D4ED8;
+
+  /* 功能色 - 更沉稳的配色 */
+  --success-color: #059669;
+  --warning-color: #D97706;
+  --danger-color: #DC2626;
+  --info-color: #64748B;
+
+  /* 中性色 - 蓝灰系 */
+  --text-primary: #1E293B;
+  --text-secondary: #64748B;
+  --text-disabled: #94A3B8;
+  --border-color: #E2E8F0;
+  --bg-color: #F1F5F9;
+  --bg-white: #FFFFFF;
+
+  /* 布局尺寸（与原框架 xboot 保持一致，dcops/wujie 嵌入时不产生视觉偏差） */
+  --header-height: 52px;
+  --sidebar-width: 220px;
+  --sidebar-collapsed-width: 60px;
+  --footer-height: 40px;
+
+  /* 圆角 */
+  --border-radius: 6px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+
+  /* 阴影 - 更柔和 */
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --shadow-3: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+  /* 动画 */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.2s ease;
+  --transition-slow: 0.3s ease;
+}
